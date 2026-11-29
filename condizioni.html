@@ -3,27 +3,33 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="index, follow">
+  <meta name="description" content="Condizioni generali di acquisto, emissione, consegna e utilizzo delle Gift Card Dinner in the Sky Italia.">
+  <meta name="theme-color" content="#05070a">
 
   <title>Condizioni Gift Card | Dinner in the Sky Italia</title>
-  <meta name="description" content="Condizioni generali di acquisto, emissione, consegna e utilizzo delle Gift Card Dinner in the Sky Italia.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --dark: #17211f;
-      --gold: #b99a61;
-      --gold-light: #d7c49b;
-      --text: #333a38;
-      --muted: #6d7471;
-      --background: #f7f6f2;
-      --white: #ffffff;
-      --border: #e8e5dd;
-      --beige: #f3f1eb;
+      --bg: #05070a;
+      --accent: #2fa8dc;
+      --accent-h: #4dbbea;
+      --text: #ffffff;
+      --muted: rgba(255,255,255,.72);
+      --font: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+      --border: rgba(255,255,255,.12);
+      --panel: rgba(5,7,10,.88);
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html {
@@ -31,94 +37,132 @@
     }
 
     body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      font: 400 .92rem/1.7 var(--font);
       color: var(--text);
-      background: var(--background);
-      line-height: 1.7;
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(5,7,10,.72),
+          rgba(5,7,10,.94)
+        ),
+        url("IMG/Cena sospesa sul Natale di Roma.png")
+        center 45% / cover no-repeat;
+      transform: scale(1.02);
     }
 
     a {
       color: inherit;
     }
 
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* HEADER */
+
     .page-header {
-      background:
-        linear-gradient(
-          rgba(15, 25, 23, 0.78),
-          rgba(15, 25, 23, 0.88)
-        ),
-        url("IMG/Cena sospesa sul Natale di Roma.png")
-        center 45% / cover no-repeat;
-      color: var(--white);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      padding: 75px 20px 65px;
+      padding: 55px 22px 45px;
+      background: linear-gradient(
+        180deg,
+        rgba(5,7,10,.25),
+        rgba(5,7,10,.45)
+      );
     }
 
     .page-header img {
-      display: block;
       width: 185px;
       max-width: 65%;
       height: auto;
       margin: 0 auto 30px;
+      filter: drop-shadow(0 2px 12px rgba(0,0,0,.55));
     }
 
     .eyebrow {
-      color: var(--gold-light);
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .3em;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 11px;
-      font-weight: bold;
-      margin-bottom: 12px;
+      margin-bottom: 15px;
     }
 
     .page-header h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(30px, 5vw, 48px);
-      font-weight: normal;
-      line-height: 1.2;
-      margin: 0 auto 15px;
-      max-width: 850px;
+      max-width: 950px;
+      font-size: clamp(1.6rem, 4.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 30px rgba(0,0,0,.6);
+      margin-bottom: 16px;
     }
 
     .page-header p {
       max-width: 650px;
-      margin: 0 auto;
-      color: rgba(255,255,255,0.84);
-      font-size: 15px;
+      color: var(--muted);
+      font-size: 1rem;
     }
+
+    /* CONTENUTO */
 
     .page-container {
       width: min(100% - 36px, 920px);
-      margin: 55px auto;
+      margin: 20px auto 55px;
     }
 
     .intro {
-      background: var(--white);
-      border-left: 4px solid var(--gold);
       padding: 23px 27px;
-      margin-bottom: 28px;
-      box-shadow: 0 5px 25px rgba(0,0,0,0.035);
+      margin-bottom: 22px;
+      background: rgba(5,7,10,.88);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
     }
 
     .intro p {
+      color: var(--muted);
+      font-size: .86rem;
       margin: 0;
-      font-size: 14px;
     }
 
     .terms-card {
-      background: var(--white);
       padding: 42px 48px;
-      box-shadow: 0 8px 35px rgba(0,0,0,0.045);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 35px rgba(0,0,0,.25);
     }
 
     .terms-card h2 {
-      color: var(--dark);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 23px;
-      font-weight: normal;
+      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: .04em;
+      text-transform: uppercase;
       margin: 38px 0 13px;
-      line-height: 1.3;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(47,168,220,.35);
     }
 
     .terms-card h2:first-child {
@@ -126,16 +170,16 @@
     }
 
     .terms-card h3 {
-      color: var(--dark);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 18px;
-      font-weight: normal;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
       margin: 24px 0 10px;
     }
 
     .terms-card p {
-      margin: 0 0 13px;
-      font-size: 14px;
+      color: var(--muted);
+      font-size: .86rem;
+      margin: 0 0 14px;
     }
 
     .terms-card ul {
@@ -144,78 +188,116 @@
     }
 
     .terms-card li {
-      font-size: 14px;
-      margin-bottom: 7px;
+      color: var(--muted);
+      font-size: .86rem;
+      margin-bottom: 8px;
       padding-left: 3px;
     }
 
     .terms-card strong {
-      color: var(--dark);
+      color: var(--text);
+      font-weight: 600;
     }
 
     .terms-card a {
-      color: var(--dark);
-      text-decoration-color: var(--gold);
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
     }
 
+    .terms-card a:hover {
+      color: var(--accent-h);
+    }
+
+    /* AVVISI */
+
     .notice {
-      background: var(--beige);
-      border-left: 3px solid var(--gold);
+      background: rgba(47,168,220,.09);
+      border-left: 3px solid var(--accent);
       padding: 18px 21px;
       margin: 22px 0;
     }
 
     .notice p {
+      color: var(--text);
       margin: 0;
     }
 
+    /* DATI AZIENDALI */
+
     .company-details {
-      background: var(--beige);
+      background: rgba(255,255,255,.04);
       padding: 24px 28px;
       margin-top: 38px;
-      border-top: 2px solid var(--gold);
+      border-top: 2px solid var(--accent);
     }
 
     .company-details h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--dark);
-      font-size: 19px;
-      font-weight: normal;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
       margin: 0 0 12px;
     }
 
     .company-details p {
-      margin: 0;
-      font-size: 13px;
+      color: var(--muted);
+      font-size: .82rem;
       line-height: 1.8;
+      margin: 0;
     }
+
+    /* LINK DI RITORNO */
 
     .back-link {
       display: inline-block;
       margin-top: 28px;
-      color: var(--dark);
+      padding-bottom: 5px;
+      color: var(--text);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
       text-decoration: none;
-      font-size: 13px;
-      border-bottom: 1px solid var(--gold);
-      padding-bottom: 4px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--accent);
+      transition: color .2s;
     }
 
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+
     .page-footer {
-      background: var(--dark);
-      color: rgba(255,255,255,0.72);
+      background: #000;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
       text-align: center;
-      padding: 30px 20px;
-      font-size: 12px;
+      padding: 25px 20px;
+      font-size: .76rem;
+    }
+
+    .page-footer p + p {
+      margin-top: 5px;
     }
 
     .page-footer a {
-      color: var(--gold-light);
+      color: var(--accent);
       text-decoration: none;
     }
 
+    .page-footer a:hover {
+      color: var(--accent-h);
+      text-decoration: underline;
+    }
+
+    /* MOBILE */
+
     @media (max-width: 650px) {
       .page-header {
-        padding: 55px 20px 48px;
+        min-height: 260px;
+        padding: 40px 20px 30px;
       }
 
       .page-header img {
@@ -223,9 +305,21 @@
         margin-bottom: 24px;
       }
 
+      .page-header h1 {
+        font-size: clamp(1.45rem, 7vw, 2rem);
+      }
+
+      .page-header p {
+        font-size: .88rem;
+      }
+
       .page-container {
         width: min(100% - 24px, 920px);
-        margin: 25px auto;
+        margin: 12px auto 30px;
+      }
+
+      .intro {
+        padding: 19px 20px;
       }
 
       .terms-card {
@@ -233,17 +327,27 @@
       }
 
       .terms-card h2 {
-        font-size: 21px;
+        font-size: .96rem;
         margin-top: 30px;
       }
 
       .terms-card p,
       .terms-card li {
-        font-size: 13.5px;
+        font-size: .82rem;
       }
 
-      .intro {
-        padding: 19px 20px;
+      .company-details {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .back-link {
+        transition: none;
       }
     }
   </style>
@@ -252,10 +356,12 @@
 <body>
 
   <header class="page-header">
-    <img
-      src="IMG/Logo Dinner in the Sky Italy_1.png"
-      alt="Dinner in the Sky Italia"
-    >
+    <a href="index.html" aria-label="Torna alla pagina Gift Card">
+      <img
+        src="IMG/Logo Dinner in the Sky Italy_1.png"
+        alt="Dinner in the Sky Italia"
+      >
+    </a>
 
     <div class="eyebrow">Dinner in the Sky Italia</div>
 
@@ -302,6 +408,7 @@
         presente pagina.
       </p>
 
+
       <h2>2. Oggetto e caratteristiche della Gift Card</h2>
 
       <p>
@@ -324,6 +431,7 @@
         alla disponibilità delle date, degli orari, dei pacchetti
         e dei posti disponibili per le esperienze proposte.
       </p>
+
 
       <h2>3. Modalità di acquisto</h2>
 
@@ -350,6 +458,7 @@
         indicato dall'acquirente.
       </p>
 
+
       <h2>4. Prezzi e modalità di pagamento</h2>
 
       <p>
@@ -364,6 +473,7 @@
         sistemi disponibili sul sito. L'emissione della Gift Card
         è subordinata alla corretta ricezione del pagamento.
       </p>
+
 
       <h2>5. Promozioni e non cumulabilità degli sconti</h2>
 
@@ -387,6 +497,7 @@
         sulla base di offerte successive.
       </p>
 
+
       <h2>6. Emissione e consegna digitale</h2>
 
       <p>
@@ -397,9 +508,13 @@
       <p>L'acquirente può scegliere tra le seguenti modalità:</p>
 
       <ul>
-        <li>ricezione immediata della Gift Card al proprio indirizzo e-mail;</li>
-        <li>invio programmato della Gift Card all'indirizzo e-mail
-          del destinatario, selezionando la data e l'orario desiderati.</li>
+        <li>
+          ricezione immediata della Gift Card al proprio indirizzo e-mail;
+        </li>
+        <li>
+          invio programmato della Gift Card all'indirizzo e-mail
+          del destinatario, selezionando la data e l'orario desiderati.
+        </li>
       </ul>
 
       <p>
@@ -428,11 +543,12 @@
         diritti riconosciuti dalla normativa applicabile.
       </p>
 
+
       <h2>7. Validità della Gift Card</h2>
 
       <p>
-        La Gift Card ha una validità di <strong>18 mesi dalla data
-        di invio al destinatario</strong>.
+        La Gift Card ha una validità di
+        <strong>18 mesi dalla data di invio al destinatario</strong>.
       </p>
 
       <p>
@@ -457,6 +573,7 @@
         essere utilizzata, fatti salvi gli eventuali diritti
         inderogabili riconosciuti dalla normativa applicabile.
       </p>
+
 
       <h2>8. Utilizzo della Gift Card</h2>
 
@@ -484,6 +601,7 @@
         automaticamente la disponibilità di una determinata data,
         location o pacchetto.
       </p>
+
 
       <h2>9. Rimborsi e diritto di recesso</h2>
 
@@ -519,6 +637,7 @@
         </p>
       </div>
 
+
       <h2>10. Prenotazione dell'esperienza</h2>
 
       <p>
@@ -541,6 +660,7 @@
         disposizioni pertinenti dei Termini e Condizioni ufficiali
         Dinner in the Sky Italia.
       </p>
+
 
       <h2>11. Modifiche, cancellazioni e condizioni meteorologiche</h2>
 
@@ -595,6 +715,7 @@
         inderogabili riconosciuti al consumatore dalla legge.
       </p>
 
+
       <h2>12. Modifiche logistiche e organizzative</h2>
 
       <p>
@@ -615,6 +736,7 @@
         applicabili per la riprogrammazione o per la gestione
         della partecipazione, nel rispetto della normativa vigente.
       </p>
+
 
       <h2>13. Trasferibilità della prenotazione</h2>
 
@@ -647,6 +769,7 @@
         della Gift Card originaria.
       </p>
 
+
       <h2>14. Requisiti di partecipazione e sicurezza</h2>
 
       <p>
@@ -677,6 +800,7 @@
         comunicate prima e durante l'esperienza.
       </p>
 
+
       <h2>15. Puntualità e presentazione all'evento</h2>
 
       <p>
@@ -700,6 +824,7 @@
         alla prenotazione e nel rispetto della normativa vigente.
       </p>
 
+
       <h2>16. Modalità di pagamento della prenotazione</h2>
 
       <p>
@@ -717,6 +842,7 @@
         prima della conferma della prenotazione.
       </p>
 
+
       <h2>17. Diritto di ammissione</h2>
 
       <p>
@@ -725,6 +851,7 @@
         rispetto delle regole di partecipazione e tutela
         degli ospiti e del personale.
       </p>
+
 
       <h2>18. Trattamento dei dati personali</h2>
 
@@ -742,6 +869,7 @@
         privacy pubblicata sul sito ufficiale.
       </p>
 
+
       <h2>19. Legge applicabile e foro competente</h2>
 
       <p>
@@ -755,6 +883,7 @@
         disposizioni inderogabili previste dalla normativa
         applicabile, incluso il Codice del Consumo.
       </p>
+
 
       <h2>20. Disposizioni finali</h2>
 
@@ -778,6 +907,7 @@
         clausole, che continueranno ad avere efficacia
         nei limiti consentiti dalla legge.
       </p>
+
 
       <div class="company-details">
         <h3>DINNER IN THE SKY ITALIA SRL</h3>
@@ -805,6 +935,7 @@
 
   <footer class="page-footer">
     <p>© Dinner in the Sky Italia – Tutti i diritti riservati</p>
+
     <p>
       <a href="index.html">Gift Card Dinner in the Sky</a>
       &nbsp; | &nbsp;
@@ -816,5 +947,6 @@
 
 </body>
 </html>
+
 
 
