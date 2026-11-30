@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -6,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="index, follow">
   <meta name="description" content="Condizioni generali di acquisto, emissione, consegna e utilizzo delle Gift Card Dinner in the Sky Italia.">
-  <meta name="theme-color" content="#05070a">
+  <meta name="theme-color" content="#101820">
 
   <title>Condizioni Gift Card | Dinner in the Sky Italia</title>
 
@@ -16,7 +15,7 @@
 
   <style>
     :root {
-      --bg: #05070a;
+      --bg: #101820;
       --accent: #2fa8dc;
       --accent-h: #4dbbea;
       --text: #ffffff;
@@ -24,6 +23,17 @@
       --font: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
       --border: rgba(255,255,255,.12);
       --panel: rgba(5,7,10,.88);
+
+      /* =====================================================
+         SFONDO (stesse impostazioni della pagina index)
+         ===================================================== */
+      --top-image: url("IMG/Cena sospesa sul Natale di Roma.png");
+      --bg-zoom: 100;           /* 100 = immagine a tutta larghezza (più lontana); più alto = più vicina */
+      --bg-ratio: 16 / 9;       /* aggiornato in automatico dalle proporzioni reali dell'immagine */
+      --bg-min-height: 55vh;    /* altezza minima dello sfondo (utile su smartphone) */
+      --single-fade-start: 0%;  /* da dove inizia a sfumare (0% = bordo alto dell'immagine) */
+      --single-fade-end: 100%;  /* dove è completamente dissolta (100% = bordo basso dell'immagine) */
+      --single-fade-darkness: .45; /* ombreggiatura generale sull'immagine (0-1) */
     }
 
     * {
@@ -34,31 +44,69 @@
 
     html {
       scroll-behavior: smooth;
+      background: #05070a;
     }
 
     body {
+      position: relative;
+      isolation: isolate;
       min-height: 100vh;
       font: 400 .92rem/1.7 var(--font);
       color: var(--text);
       background: var(--bg);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
+    /* SFONDO: immagine a tutta larghezza che si dissolve
+       gradualmente dall'alto verso il basso nel colore di fondo */
     body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(5,7,10,.48),
-      rgba(5,7,10,.70)
-    ),
-    url("IMG/Cena sospesa sul Natale di Roma.png")
-    center 45% / cover no-repeat;
-  transform: scale(1.02);
-}
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: calc(var(--bg-zoom) * 1%);
+      aspect-ratio: var(--bg-ratio);
+      min-height: var(--bg-min-height);
+      transform: translateX(-50%);
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(
+          rgba(0,0,0,var(--single-fade-darkness)),
+          rgba(0,0,0,var(--single-fade-darkness))
+        ),
+        var(--top-image);
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+
+      --fs: var(--single-fade-start);
+      --fe: var(--single-fade-end);
+      -webkit-mask-image: linear-gradient(to bottom,
+        #000 var(--fs),
+        rgba(0,0,0,.93) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.100),
+        rgba(0,0,0,.84) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.200),
+        rgba(0,0,0,.73) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.300),
+        rgba(0,0,0,.61) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.400),
+        rgba(0,0,0,.49) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.500),
+        rgba(0,0,0,.37) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.600),
+        rgba(0,0,0,.25) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.700),
+        rgba(0,0,0,.13) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.800),
+        rgba(0,0,0,.05) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.900),
+        transparent var(--fe));
+      mask-image: linear-gradient(to bottom,
+        #000 var(--fs),
+        rgba(0,0,0,.93) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.100),
+        rgba(0,0,0,.84) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.200),
+        rgba(0,0,0,.73) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.300),
+        rgba(0,0,0,.61) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.400),
+        rgba(0,0,0,.49) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.500),
+        rgba(0,0,0,.37) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.600),
+        rgba(0,0,0,.25) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.700),
+        rgba(0,0,0,.13) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.800),
+        rgba(0,0,0,.05) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.900),
+        transparent var(--fe));
+    }
 
     a {
       color: inherit;
@@ -84,11 +132,7 @@
       justify-content: center;
       text-align: center;
       padding: 55px 22px 45px;
-      background: linear-gradient(
-        180deg,
-        rgba(5,7,10,.25),
-        rgba(5,7,10,.45)
-      );
+      background: transparent;
     }
 
     .page-header img {
@@ -123,6 +167,7 @@
       max-width: 650px;
       color: var(--muted);
       font-size: 1rem;
+      text-shadow: 0 2px 14px rgba(0,0,0,.55);
     }
 
     /* CONTENUTO */
@@ -147,12 +192,12 @@
     }
 
     .terms-card {
-  padding: 42px 48px;
-  background: rgba(5,7,10,.70);
-  border: 1px solid rgba(255,255,255,.16);
-  box-shadow: 0 8px 35px rgba(0,0,0,.18);
-  backdrop-filter: blur(5px);
-}
+      padding: 42px 48px;
+      background: rgba(5,7,10,.70);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 8px 35px rgba(0,0,0,.18);
+      backdrop-filter: blur(5px);
+    }
 
     .terms-card h2 {
       color: var(--text);
@@ -946,8 +991,26 @@
     </p>
   </footer>
 
+  <script>
+    /* Adatta lo sfondo alle proporzioni reali dell'immagine
+       (stessa logica della pagina index) */
+    (function(){
+      var img = new Image();
+      img.onload = function(){
+        if(img.naturalWidth && img.naturalHeight){
+          document.documentElement.style.setProperty(
+            "--bg-ratio",
+            img.naturalWidth + " / " + img.naturalHeight
+          );
+        }
+      };
+      img.src = "IMG/Cena sospesa sul Natale di Roma.png";
+    })();
+  </script>
+
 </body>
 </html>
+
 
 
 
