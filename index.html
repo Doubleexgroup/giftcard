@@ -22,9 +22,12 @@
 
   /* COLORI E ASPETTO DELLO SFONDO */
   --page-background:#101820;
-  --single-fade-start:10%;
+  --single-fade-start:0%;
   --single-fade-end:100%;
   --single-fade-darkness:.45;
+  --bg-zoom:100;          /* 100 = immagine a tutta larghezza (più lontana); più alto = più vicina */
+  --bg-ratio:16 / 9;      /* aggiornato automaticamente dalle proporzioni dell'immagine */
+  --bg-min-height:55vh;   /* altezza minima dello sfondo (utile su smartphone) */
   --bottom-blur:13px;
 }
 
@@ -80,13 +83,22 @@ a{
 }
 
 /* MODALITÀ 1: SFONDO UNICO, CONTINUO E SFUMATO
-   L'immagine si dissolve gradualmente dall'alto verso il basso
-   tramite una maschera con curva morbida (ease), così non si vede
-   nessun "gradino" e sotto emerge il colore di fondo della pagina. */
+   L'immagine occupa tutta la larghezza (regolabile con --bg-zoom) e si
+   dissolve gradualmente dall'alto verso il basso lungo la SUA altezza,
+   fino a sparire nel colore di fondo della pagina. */
+.page.bg-single{
+  overflow-x:clip;
+}
+
 .page.bg-single:before{
   content:"";
   position:absolute;
-  inset:0;
+  top:0;
+  left:50%;
+  width:calc(var(--bg-zoom) * 1%);
+  aspect-ratio:var(--bg-ratio);
+  min-height:var(--bg-min-height);
+  transform:translateX(-50%);
   z-index:-1;
   pointer-events:none;
   background-image:
@@ -100,23 +112,27 @@ a{
   --fe:var(--single-fade-end);
   -webkit-mask-image:linear-gradient(to bottom,
     #000 var(--fs),
-    rgba(0,0,0,.957) calc(var(--fs) + (var(--fe) - var(--fs)) * .125),
-    rgba(0,0,0,.844) calc(var(--fs) + (var(--fe) - var(--fs)) * .25),
-    rgba(0,0,0,.684) calc(var(--fs) + (var(--fe) - var(--fs)) * .375),
-    rgba(0,0,0,.5)   calc(var(--fs) + (var(--fe) - var(--fs)) * .5),
-    rgba(0,0,0,.316) calc(var(--fs) + (var(--fe) - var(--fs)) * .625),
-    rgba(0,0,0,.156) calc(var(--fs) + (var(--fe) - var(--fs)) * .75),
-    rgba(0,0,0,.043) calc(var(--fs) + (var(--fe) - var(--fs)) * .875),
+    rgba(0,0,0,0.93) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.100),
+    rgba(0,0,0,0.84) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.200),
+    rgba(0,0,0,0.73) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.300),
+    rgba(0,0,0,0.61) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.400),
+    rgba(0,0,0,0.49) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.500),
+    rgba(0,0,0,0.37) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.600),
+    rgba(0,0,0,0.25) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.700),
+    rgba(0,0,0,0.13) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.800),
+    rgba(0,0,0,0.05) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.900),
     transparent var(--fe));
   mask-image:linear-gradient(to bottom,
     #000 var(--fs),
-    rgba(0,0,0,.957) calc(var(--fs) + (var(--fe) - var(--fs)) * .125),
-    rgba(0,0,0,.844) calc(var(--fs) + (var(--fe) - var(--fs)) * .25),
-    rgba(0,0,0,.684) calc(var(--fs) + (var(--fe) - var(--fs)) * .375),
-    rgba(0,0,0,.5)   calc(var(--fs) + (var(--fe) - var(--fs)) * .5),
-    rgba(0,0,0,.316) calc(var(--fs) + (var(--fe) - var(--fs)) * .625),
-    rgba(0,0,0,.156) calc(var(--fs) + (var(--fe) - var(--fs)) * .75),
-    rgba(0,0,0,.043) calc(var(--fs) + (var(--fe) - var(--fs)) * .875),
+    rgba(0,0,0,0.93) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.100),
+    rgba(0,0,0,0.84) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.200),
+    rgba(0,0,0,0.73) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.300),
+    rgba(0,0,0,0.61) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.400),
+    rgba(0,0,0,0.49) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.500),
+    rgba(0,0,0,0.37) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.600),
+    rgba(0,0,0,0.25) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.700),
+    rgba(0,0,0,0.13) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.800),
+    rgba(0,0,0,0.05) calc(var(--fs) + (var(--fe) - var(--fs)) * 0.900),
     transparent var(--fe));
 }
 
@@ -663,17 +679,24 @@ var IMPOSTAZIONI = {
   /* MODALITÀ SFONDO
      1 = immagine unica su tutta la pagina, sfumata verso il basso
      2 = versione originale: fascia alta + fascia bianca + fascia bassa sfocata */
-  modalitaSfondo: 2,
+  modalitaSfondo: 1,
+
+  /* DISTANZA DELLO SFONDO UNICO
+     zoom: 100 = immagine a tutta larghezza, la più lontana possibile
+           (es. 115 = un po' più vicina e ritagliata ai lati)
+     altezzaMinima: altezza minima dello sfondo in vh (utile su schermi stretti) */
+  sfondoZoom: 100,
+  sfondoAltezzaMinima: 55,
 
   /* SFUMATURA DELLO SFONDO UNICO
      attiva: true = sfuma, false = immagine piena
-     inizio: altezza (%) da cui l'immagine inizia a sfumare (0 = dal bordo alto)
-     fine: altezza (%) in cui l'immagine è completamente dissolta (100 = fondo pagina)
+     inizio: punto (%) dell'altezza dell'immagine da cui inizia a sfumare (0 = dal bordo alto)
+     fine: punto (%) dell'altezza dell'immagine in cui è completamente dissolta (100 = suo bordo inferiore)
      Più la distanza tra inizio e fine è grande, più la sfumatura è graduale.
      scurezza: intensità dell'ombreggiatura generale (0-1) */
   sfumatura: {
     attiva: true,
-    inizio: 10,
+    inizio: 0,
     fine: 100,
     scurezza: 0.45
   },
@@ -778,13 +801,27 @@ var IMPOSTAZIONI = {
   pagina.classList.remove("bg-single", "bg-banded");
   pagina.classList.add(modalita);
 
+  /* DISTANZA DELLO SFONDO + PROPORZIONI REALI DELL'IMMAGINE */
+  var rootStyle = document.documentElement.style;
+  rootStyle.setProperty("--bg-zoom", Math.max(100, Number(C.sfondoZoom) || 100));
+  rootStyle.setProperty("--bg-min-height", (Number(C.sfondoAltezzaMinima) || 0) + "vh");
+  if(C.sfondo){
+    var testImg = new Image();
+    testImg.onload = function(){
+      if(testImg.naturalWidth && testImg.naturalHeight){
+        rootStyle.setProperty("--bg-ratio", testImg.naturalWidth + " / " + testImg.naturalHeight);
+      }
+    };
+    testImg.src = C.sfondo;
+  }
+
   /* PARAMETRI FACILI DA MODIFICARE PER LA SFUMATURA */
   if(C.sfumatura){
     var num = function(v, def){
       v = Number(v);
       return isFinite(v) ? v : def;
     };
-    var inizio = num(C.sfumatura.inizio, 10);
+    var inizio = num(C.sfumatura.inizio, 0);
     var fine = num(C.sfumatura.fine, 100);
     if(fine <= inizio){ fine = inizio + 1; }
 
