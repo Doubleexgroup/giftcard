@@ -19,6 +19,13 @@
   --top-image:none;
   --logo-height:50px;
   --company-logo-height:42px;
+
+  /* COLORI E ASPETTO DELLO SFONDO */
+  --page-background:#101820;
+  --single-fade-start:0%;
+  --single-fade-end:100%;
+  --single-fade-darkness:.45;
+  --bottom-blur:13px;
 }
 
 *{
@@ -59,14 +66,42 @@ a{
 }
 
 /* =====================================================
-   PAGINA
+   1. STRUTTURA GENERALE DELLA PAGINA
    ===================================================== */
 
 .page{
+  position:relative;
+  isolation:isolate;
   min-height:100vh;
   min-height:100dvh;
   display:flex;
   flex-direction:column;
+  background:var(--page-background);
+}
+
+/* MODALITÀ 1: SFONDO UNICO, CONTINUO E SFUMATO */
+.page.bg-single:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,var(--single-fade-darkness)) 0%,
+      rgba(16,24,32,0) var(--single-fade-start),
+      var(--page-background) var(--single-fade-end)
+    ),
+    var(--top-image);
+  background-position:center top;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+
+/* MODALITÀ 2: SFONDO ORIGINALE A TRE FASCE */
+.page.bg-banded{
+  background:var(--page-background);
 }
 
 /* =====================================================
@@ -89,7 +124,7 @@ a{
   background:#101820;
 }
 
-.top-panel:before{
+.bg-banded .top-panel:before{
   content:"";
   position:absolute;
   inset:0;
@@ -101,7 +136,7 @@ a{
   transform:scale(1.02);
 }
 
-.top-panel:after{
+.bg-banded .top-panel:after{
   content:"";
   position:absolute;
   inset:0;
@@ -214,7 +249,7 @@ a{
   padding:55px 0 0;
 }
 
-.bottom-panel:before{
+.bg-banded .bottom-panel:before{
   content:"";
   position:absolute;
   inset:-22px;
@@ -227,7 +262,7 @@ a{
   transform:scale(1.06);
 }
 
-.bottom-panel:after{
+.bg-banded .bottom-panel:after{
   content:"";
   position:absolute;
   inset:0;
@@ -239,6 +274,19 @@ a{
 .foot{
   position:relative;
   z-index:1;
+}
+
+/* MODALITÀ 1: LE SEZIONI RESTANO TRASPARENTI SULLO SFONDO UNICO */
+.bg-single .top-panel,
+.bg-single .bottom-panel{
+  background:transparent;
+}
+
+.bg-single .top-panel:before,
+.bg-single .top-panel:after,
+.bg-single .bottom-panel:before,
+.bg-single .bottom-panel:after{
+  display:none;
 }
 
 /* =====================================================
@@ -557,8 +605,8 @@ a{
 
 
 <!-- =====================================================
-     IMPOSTAZIONI
-     MODIFICA QUI TESTI, IMMAGINI E LINK
+     10. PANNELLO IMPOSTAZIONI
+     MODIFICA QUI TESTI, IMMAGINI, LINK E MODALITÀ SFONDO
      ===================================================== -->
 
 <script>
@@ -568,6 +616,22 @@ var IMPOSTAZIONI = {
   /* IMMAGINI */
 
   sfondo: "IMG/Cena sospesa sul Natale di Roma.png",
+
+  /* MODALITÀ SFONDO
+     1 = immagine unica su tutta la pagina, sfumata verso il basso
+     2 = versione originale: fascia alta + fascia bianca + fascia bassa sfocata */
+  modalitaSfondo: 1,
+
+  /* SFUMATURA DELLO SFONDO UNICO
+     inizio: punto iniziale della sfumatura (0-100)
+     fine: punto in cui l'immagine è completamente dissolta (0-100)
+     scurezza: intensità dell'ombreggiatura generale (0-1) */
+  sfumatura: {
+    attiva: true,
+    inizio: 45,
+    fine: 100,
+    scurezza: 0.45
+  },
 
   logo: "IMG/Logo Dinner in the Sky Italy_1.png",
   logoAlt: "Dinner in the Sky",
@@ -656,17 +720,33 @@ var IMPOSTAZIONI = {
 
   document.title = C.titoloPagina || "Dinner in the Sky";
 
-  /* IMMAGINE DI SFONDO CONDIVISA TRA SOPRA E SOTTO */
+  /* SFONDO: CARICAMENTO IMMAGINE + SCELTA MODALITÀ */
 
   if(C.sfondo){
-
     var immagineSfondo = 'url("' + C.sfondo.replace(/"/g,'%22') + '")';
+    document.documentElement.style.setProperty("--top-image", immagineSfondo);
+  }
 
+  /* MODALITÀ 1 = sfondo unico sfumato | MODALITÀ 2 = fasce originali */
+  var modalita = Number(C.modalitaSfondo) === 2 ? "bg-banded" : "bg-single";
+  var pagina = document.querySelector(".page");
+  pagina.classList.remove("bg-single", "bg-banded");
+  pagina.classList.add(modalita);
+
+  /* PARAMETRI FACILI DA MODIFICARE PER LA SFUMATURA */
+  if(C.sfumatura){
     document.documentElement.style.setProperty(
-      "--top-image",
-      immagineSfondo
+      "--single-fade-start",
+      (Number(C.sfumatura.inizio) || 0) + "%"
     );
-
+    document.documentElement.style.setProperty(
+      "--single-fade-end",
+      (Number(C.sfumatura.fine) || 100) + "%"
+    );
+    document.documentElement.style.setProperty(
+      "--single-fade-darkness",
+      C.sfumatura.scurezza != null ? C.sfumatura.scurezza : .45
+    );
   }
 
   /* TITOLO */
