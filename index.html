@@ -309,6 +309,22 @@ a{
   background:transparent;
 }
 
+/* MODALITÀ 1: ANCHE LA FASCIA CENTRALE BIANCA DIVENTA TRASPARENTE,
+   altrimenti coprirebbe l'immagine e la sfumatura */
+.bg-single .hero-panel{
+  background:transparent;
+  color:#fff;
+}
+
+.bg-single .hero-img{
+  filter:drop-shadow(0 6px 22px rgba(0,0,0,.45));
+}
+
+.bg-single .lead{
+  color:rgba(255,255,255,.88);
+  text-shadow:0 2px 14px rgba(0,0,0,.55);
+}
+
 .bg-single .top-panel:before,
 .bg-single .top-panel:after,
 .bg-single .bottom-panel:before,
